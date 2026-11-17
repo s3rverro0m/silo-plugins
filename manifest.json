@@ -3,8 +3,8 @@
     {
       "manifest": {
         "plugin_id": "silo.ramindex.dispatcharr",
-        "version": "0.12.1",
-        "checksum": "01f8957eba5e3c5be34aca4064f2df7687e5cbdb3175333493223b5251c6f85a",
+        "version": "0.13.0",
+        "checksum": "2e97d1a0364395be524d24e5e3f2d15b0b19be97777b6a362160ad8b60d39947",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -68,19 +68,19 @@
         }
       },
       "repo_url": "https://github.com/theramindex/silo-plugin-dispatcharr",
-      "checksums_url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.12.1/checksums.txt",
+      "checksums_url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.13.0/checksums.txt",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.12.1/dispatcharr-0.12.1-darwin-arm64",
-          "checksum": "c8a5ab265971598dc0c1155b26bb9f9075b4fc55528cd366e47cff3eab80d81a"
+          "url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.13.0/dispatcharr-0.13.0-darwin-arm64",
+          "checksum": "7120ad4fb9a7608c122570069f66515568a53c78087737a35f47231b170bcd49"
         },
         "linux/amd64": {
-          "url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.12.1/dispatcharr-0.12.1-linux-amd64",
-          "checksum": "01f8957eba5e3c5be34aca4064f2df7687e5cbdb3175333493223b5251c6f85a"
+          "url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.13.0/dispatcharr-0.13.0-linux-amd64",
+          "checksum": "2e97d1a0364395be524d24e5e3f2d15b0b19be97777b6a362160ad8b60d39947"
         },
         "linux/arm64": {
-          "url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.12.1/dispatcharr-0.12.1-linux-arm64",
-          "checksum": "0a9f214608e99140210f1a5d71aa72488676ed1fff363bcf30453e4b51312187"
+          "url": "https://github.com/theramindex/silo-plugin-dispatcharr/releases/download/v0.13.0/dispatcharr-0.13.0-linux-arm64",
+          "checksum": "87d34e62ea33c36d3945347eb325c49a3fb32999bb9c43886967033a1dfa0847"
         }
       }
     },
