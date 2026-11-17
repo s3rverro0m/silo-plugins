@@ -108,9 +108,9 @@ func (m *Manager) serveSource(w http.ResponseWriter, r *http.Request) {
 	playlist := strings.HasPrefix(head, "#EXTM3U") || strings.Contains(strings.ToLower(response.Header.Get("Content-Type")), "mpegurl") || strings.HasSuffix(strings.ToLower(response.Request.URL.Path), ".m3u8")
 	initialDeadline.Stop()
 	if !playlist {
-		if s.relay && parts[1] == "input" {
-			defer m.Stop(s.id, s.owner)
-		}
+		// A relay session outlives individual connections: players abort and
+		// reconnect, and the controller polls status between attempts. The
+		// lease reaper ends the session once the viewer stops polling.
 		w.Header().Set("Content-Type", "application/octet-stream")
 		for _, name := range []string{"Content-Range", "Accept-Ranges"} {
 			if value := response.Header.Get(name); value != "" {
