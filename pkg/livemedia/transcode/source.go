@@ -27,22 +27,24 @@ func (m *Manager) serveSource(w http.ResponseWriter, r *http.Request) {
 	s := m.sessions[parts[0]]
 	var raw string
 	var client *http.Client
-	if s != nil && parts[1] == "input" && s.rootActive {
-		m.mu.Unlock()
-		http.Error(w, "stream is already active", 409)
-		return
-	}
 	if s != nil {
 		client = s.client
 		if parts[1] == "input" {
-			s.rootActive = true
+			// Concurrent readers share one upstream fetch. Rejecting the
+			// second request left players spinning forever, because relay
+			// sessions never transition to a failed state.
+			s.rootActive++
 		}
 		raw = s.resources[parts[1]]
 		s.resourceSeen[parts[1]] = time.Now()
 	}
 	m.mu.Unlock()
 	if s != nil && parts[1] == "input" {
-		defer func() { m.mu.Lock(); s.rootActive = false; m.mu.Unlock() }()
+		defer func() {
+			m.mu.Lock()
+			s.rootActive--
+			m.mu.Unlock()
+		}()
 	}
 	if raw == "" {
 		http.NotFound(w, r)

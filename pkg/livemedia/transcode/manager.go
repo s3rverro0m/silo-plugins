@@ -48,7 +48,7 @@ type Status struct {
 
 type session struct {
 	minFreeBytes            int64
-	rootActive              bool
+	rootActive              int
 	release                 func()
 	releaseOnce             sync.Once
 	fallback                func(context.Context) (string, *http.Client, error)
