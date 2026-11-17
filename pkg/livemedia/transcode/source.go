@@ -93,9 +93,12 @@ func (m *Manager) serveSource(w http.ResponseWriter, r *http.Request) {
 		if s.fallback != nil {
 			code = 503
 		}
+		relayTrace("fetch failed resource=%s url=%s err=%v", parts[1], redactURL(raw), err)
 		http.Error(w, "source unavailable", code)
 		return
 	}
+	relayTrace("fetch ok resource=%s url=%s status=%d len=%d ctype=%q",
+		parts[1], redactURL(raw), response.StatusCode, response.ContentLength, response.Header.Get("Content-Type"))
 	defer response.Body.Close()
 	reader := bufio.NewReader(response.Body)
 	prefix, _ := reader.Peek(7)
@@ -118,7 +121,8 @@ func (m *Manager) serveSource(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		w.WriteHeader(response.StatusCode)
-		io.Copy(flushWriter{w}, reader)
+		n, copyErr := io.Copy(flushWriter{w}, reader)
+		relayTrace("relay copy done resource=%s status=%d copied=%d err=%v", parts[1], response.StatusCode, n, copyErr)
 		return
 	}
 
